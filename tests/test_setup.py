@@ -88,6 +88,7 @@ class InstallerTests(unittest.TestCase):
         self.assert_unchanged_failure()
         self.assertFalse((self.ws / 'AGENTS.md').exists())
 
+    @unittest.skipIf(hasattr(os, 'geteuid') and os.geteuid() == 0, 'root ignores directory permissions')
     def test_read_only_target_tells_agent_to_relocate_not_chmod(self):
         self.ws.chmod(0o555)
         try:
